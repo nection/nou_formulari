@@ -582,7 +582,7 @@ public function buildForm(array $form, FormStateInterface $form_state) {
 			$form['message'] = [
 			  '#type'   => 'markup',
 			  '#markup' => $this->t('Necessites estar loguejat per poder enviar el Formulari.
-				Per fer el login clica <a href="/ca/user/login">aquí</a>.'),
+				Per fer el login clica <a href="/user/login">aquí</a>.'),
 			];
 			return $form;
 		  }
@@ -1282,7 +1282,7 @@ public function buildForm(array $form, FormStateInterface $form_state) {
 		  return $form;
 	  }							
 
-        /**
+		/**
 		 * Funció auxiliar per afegir CSS específic per al comptador.
 		 * Això manté el getCustomCss() original més net.
 		 */
