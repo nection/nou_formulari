@@ -693,15 +693,18 @@ public function buildForm(array $form, FormStateInterface $form_state) {
 				$legend_html . 
 				'</div>',
 			];
-			if ($current_user->hasRole('administrator')) {
-			$csv_url = \Drupal\Core\Url::fromRoute('csv_convert.page');
-			$form['csv_button'] = [
-			  '#type'       => 'link',
-			  '#title'      => $this->t('Descarregar CSV/Full de càlcul'),
-			  '#url'        => $csv_url,
-			  '#attributes' => ['class' => ['button', 'button--primary']],
-			];
-		  }
+			if ($current_user->hasRole('administrator') || $current_user->hasRole('content_editor')) {
+    // Aquest codi executara si usuari te el rol administrator
+    // O si te el rol content editor
+
+    $csv_url = \Drupal\Core\Url::fromRoute('csv_convert.page');
+    $form['csv_button'] = [
+      '#type'       => 'link',
+      '#title'      => $this->t('Descarregar CSV/Full de càlcul'),
+      '#url'        => $csv_url,
+      '#attributes' => ['class' => ['button', 'button--primary']],
+    ];
+}
 		
 		  /* ------------------------------------------------------------------
 		   * 5) Comarques de l’usuari i contenidor principal
